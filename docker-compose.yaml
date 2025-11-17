@@ -1,0 +1,39 @@
+version: "3.8"
+
+networks:
+  application:
+    driver: bridge
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: lf_backend
+    ports:
+      - "8001:8000"
+    volumes:
+      - .:/app
+    depends_on:
+      - mysql
+    networks:
+      - application
+
+  mysql:
+    image: mysql:8.0
+    container_name: mysql_db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: laravel
+      MYSQL_USER: laravel
+      MYSQL_PASSWORD: laravel
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - application
+
+volumes:
+  mysql_data:
